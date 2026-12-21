@@ -1,0 +1,121 @@
+/* Signature Moment: Ultra-Light Kinetic Background Typography */
+.kinetic-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding-block: 1.5rem 2.5rem;
+  user-select: none;
+}
+
+.kinetic-track {
+  display: flex;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4.4vw, 3.85rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ghost-type-soft);
+}
+
+.kinetic-track--solid {
+  color: var(--ghost-type);
+}
+
+.kinetic-track__inner {
+  display: inline-flex;
+  gap: 2rem;
+  padding-inline-end: 2rem;
+  flex-shrink: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Pause continuous motion when offscreen or user clicked Pause Motion */
+[data-motion='paused'] .kinetic-track__inner,
+.kinetic-backdrop.is-offscreen .kinetic-track__inner {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kinetic-track--forward .kinetic-track__inner {
+    animation: kinetic-marquee-left 38s linear infinite;
+  }
+
+  .kinetic-track--reverse .kinetic-track__inner {
+    animation: kinetic-marquee-right 44s linear infinite;
+  }
+}
+
+@keyframes kinetic-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes kinetic-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Opening hero entrance (lightweight transform only) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-reveal {
+    animation: hero-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-reveal--delayed {
+    animation-delay: 0.06s;
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0.92;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Footer display wordmark */
+.footer-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.95rem, 9.2vw, 9.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+
+/* Reduced motion guarantees final visible state */
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-track__inner {
+    animation: none !important;
+    transform: none !important;
+  }
+  .hero-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
